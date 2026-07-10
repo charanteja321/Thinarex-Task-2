@@ -1,0 +1,61 @@
+# Exploratory Data Analysis (EDA) using Python
+
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_iris
+
+# Load Iris dataset
+iris = load_iris()
+
+# Create DataFrame
+df = pd.DataFrame(iris.data, columns=iris.feature_names)
+df["Species"] = iris.target
+
+# Display first 5 rows
+print("First 5 Rows:")
+print(df.head())
+
+# Dataset Information
+print("\nDataset Information:")
+print(df.info())
+
+# Statistical Summary
+print("\nStatistical Summary:")
+print(df.describe())
+
+# Check Missing Values
+print("\nMissing Values:")
+print(df.isnull().sum())
+
+# Correlation Matrix
+print("\nCorrelation Matrix:")
+print(df.iloc[:, :-1].corr())
+
+# Histogram
+df.hist(figsize=(10, 8))
+plt.suptitle("Feature Distributions")
+plt.show()
+
+# Scatter Plot
+plt.figure(figsize=(6, 5))
+plt.scatter(df["sepal length (cm)"], df["petal length (cm)"])
+plt.xlabel("Sepal Length")
+plt.ylabel("Petal Length")
+plt.title("Sepal Length vs Petal Length")
+plt.show()
+
+# Correlation Heatmap
+plt.figure(figsize=(6, 5))
+plt.imshow(df.iloc[:, :-1].corr(), cmap="coolwarm")
+plt.colorbar()
+plt.xticks(range(4), df.columns[:-1], rotation=45)
+plt.yticks(range(4), df.columns[:-1])
+plt.title("Correlation Heatmap")
+plt.show()
+
+# Insights
+print("\nInsights:")
+print("- No missing values found.")
+print("- Petal length and petal width are highly correlated.")
+print("- Sepal measurements have moderate correlation.")
+print("- Dataset is clean and suitable for machine learning.")
